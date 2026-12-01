@@ -1,10 +1,13 @@
 ﻿@page
 @model AccessDeniedModel
 @{
-    ViewData["Title"] = "Access denied";
+    ViewData["Title"] = "Acceso denegado";
+    Layout = "/Areas/Identity/Pages/_AuthLayout.cshtml";
 }
 
-<header>
-    <h1 class="text-danger">@ViewData["Title"]</h1>
-    <p class="text-danger">You do not have access to this resource.</p>
-</header>
+<h2 class="auth-login__title">Acceso denegado</h2>
+<p class="auth-login__subtitle">No tenés permisos para acceder a este recurso.</p>
+
+<p class="auth-login__alt">
+    <a asp-area="" asp-controller="Home" asp-action="Index">Volver a la aplicación</a>
+</p>

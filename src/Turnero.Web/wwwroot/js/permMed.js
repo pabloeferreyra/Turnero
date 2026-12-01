@@ -13,7 +13,7 @@
         if (!tbody) return;
         const pid = resolvePatientId();
         if (!pid) {
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay medicamentos para mostrar.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="2" class="text-center">No hay medicamentos para mostrar.</td></tr>';
             document.querySelector('#permMed-pagination').innerHTML = '';
             document.querySelector('#pageInfoPermMed').textContent = '';
             return;
@@ -57,7 +57,7 @@
         const tbody = document.getElementById('permMed-body');
         tbody.innerHTML = '';
         if (!currentData.length) {
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay medicamentos para mostrar.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="2" class="text-center">No hay medicamentos para mostrar.</td></tr>';
             return;
         }
 

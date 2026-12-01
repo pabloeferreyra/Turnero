@@ -1,41 +1,46 @@
 ﻿@page
 @model RegisterModel
 @{
-    ViewData["Title"] = "Registrar";
+    ViewData["Title"] = "Crear cuenta";
+    Layout = "/Areas/Identity/Pages/_AuthLayout.cshtml";
 }
 
-<h1>@ViewData["Title"]</h1>
+<h2 class="auth-login__title">Crear cuenta</h2>
+<p class="auth-login__subtitle">Completá los datos para registrar un nuevo usuario.</p>
 
-<div class="row">
-    <div class="col-md-4">
-        <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h4>Create a new account.</h4>
-            <hr />
-            <div asp-validation-summary="All" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Input.Email"></label>
-                <input asp-for="Input.Email" class="form-control" />
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Input.UserName"></label>
-                <input asp-for="Input.UserName" class="form-control" />
-                <span asp-validation-for="Input.UserName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Input.Password"></label>
-                <input asp-for="Input.Password" class="form-control" />
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Input.ConfirmPassword"></label>
-                <input asp-for="Input.ConfirmPassword" class="form-control" />
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <button type="submit" class="btn btn-primary">Register</button>
-        </form>
+<form asp-route-returnUrl="@Model.ReturnUrl" method="post" class="auth-login__form">
+    <div asp-validation-summary="All" class="text-danger auth-login__alert"></div>
+
+    <div class="auth-login__field">
+        <label asp-for="Input.Email" class="form-label">Correo electrónico</label>
+        <input asp-for="Input.Email" class="form-control" autocomplete="email" />
+        <span asp-validation-for="Input.Email" class="text-danger auth-login__error"></span>
     </div>
-</div>
+
+    <div class="auth-login__field">
+        <label asp-for="Input.UserName" class="form-label">Usuario</label>
+        <input asp-for="Input.UserName" class="form-control" autocomplete="username" />
+        <span asp-validation-for="Input.UserName" class="text-danger auth-login__error"></span>
+    </div>
+
+    <div class="auth-login__field">
+        <label asp-for="Input.Password" class="form-label">Contraseña</label>
+        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Input.Password" class="text-danger auth-login__error"></span>
+    </div>
+
+    <div class="auth-login__field">
+        <label asp-for="Input.ConfirmPassword" class="form-label">Confirmar contraseña</label>
+        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Input.ConfirmPassword" class="text-danger auth-login__error"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-100 auth-login__submit">Registrar</button>
+
+    <p class="auth-login__alt">
+        ¿Ya tenés cuenta? <a asp-page="./Login">Ingresar</a>
+    </p>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

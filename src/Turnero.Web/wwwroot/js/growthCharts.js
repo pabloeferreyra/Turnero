@@ -1,4 +1,4 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 (function () {
 	'use strict';
 
@@ -101,7 +101,7 @@
 				<td class="group-border-left">
 					<button class="btn btn-sm btn-danger me-1 btn-deletegc"
 						data-id="${id}">
-							<i class="fa-solid fa-trash"></i> Eliminar
+							<i class="bi bi-trash" aria-hidden="true"></i> Eliminar
 					</button>
 				</td>
 			</tr>

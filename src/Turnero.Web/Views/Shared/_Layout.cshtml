@@ -2,6 +2,21 @@
 @using Turnero.Domain.Constants
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
+@{
+    var bodyClass = "app-body";
+    if (ViewData["BodyClass"] is string bodyClassExtra && !string.IsNullOrWhiteSpace(bodyClassExtra))
+    {
+        bodyClass = $"{bodyClass} {bodyClassExtra}";
+    }
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var turnsActive = string.Equals(currentController, "Turns", StringComparison.OrdinalIgnoreCase);
+    var patientsActive = string.Equals(currentController, "Patients", StringComparison.OrdinalIgnoreCase);
+    var dashboardActive = string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase);
+    var adminActive = string.Equals(currentController, "Administration", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(currentController, "Medics", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(currentController, "TimeTurn", StringComparison.OrdinalIgnoreCase);
+}
 <!DOCTYPE html>
 <html lang="es-ar">
     <head>
@@ -28,10 +43,10 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/light.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-        <link rel="stylesheet" href="~/css/site.theme.css" />
+        <link rel="stylesheet" href="~/css/site.theme.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-        <link rel="stylesheet" href="~/css/Login.css" />
-        <link rel="stylesheet" href="~/css/table.css" />
+        <link rel="stylesheet" href="~/css/Login.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/table.css" asp-append-version="true" />
         <link rel="manifest" href="/manifest.json">
         <script>
             // Verificar si el navegador es compatible con service worker
@@ -72,7 +87,7 @@
                     position: 'top-end',
                     showConfirmButton: true,
                     confirmButtonText: 'Actualizar ahora',
-                    confirmButtonColor: '#2c698d',
+                    confirmButtonColor: '#1D65D8',
                     showCancelButton: false,
                     timer: 10000,
                     timerProgressBar: true,
@@ -94,11 +109,18 @@
         </script>
         @RenderSection("header", required: false)
     </head>
-    <body>
+    <body class="@bodyClass">
 
-        <nav class="navbar navbar-expand-lg bg-light">
-            <div class="container-fluid">
-                <img title="Logo" class="navbar-brand img-thumbnail img-fluid" width="40" height="40" src="~/favicon.ico" />
+        <a class="app-skip-link" href="#main-content">Saltar al contenido</a>
+
+        <header class="app-topbar navbar navbar-expand-lg">
+            <div class="container-fluid app-topbar__inner">
+                <span class="navbar-brand app-brand">
+                    <img title="Logo" class="app-brand__logo" width="38" height="38" src="~/favicon.ico" alt="" />
+                    <span class="app-brand__text">
+                        <span class="app-brand__name">Turnero</span>
+                    </span>
+                </span>
 
                 @if (SignInManager.IsSignedIn(User))
                 {
@@ -106,21 +128,23 @@
                             type="button"
                             data-bs-toggle="collapse"
                             data-bs-target="#navbarNavAltMarkup"
-                            aria-controls="#navbarNavAltMarkup"
+                            aria-controls="navbarNavAltMarkup"
                             aria-expanded="false"
-                            aria-label="Toggle navigation">
+                            aria-label="Abrir menú de navegación">
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
-                    <div class="navbar-collapse collapse" id="navbarNavAltMarkup" style="">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <div class="navbar-collapse collapse" id="navbarNavAltMarkup">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0" aria-label="Navegación principal">
                             @* <li class="nav-item">
                                     <a class="nav-link" asp-area="" asp-controller="MercadoPagoSubscriptions" asp-action="Index">Suscripciones</a>
                                 </li> *@
                             @if ((User.IsInRole(RolesConstants.Ingreso) || User.IsInRole(RolesConstants.Medico)))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-area="" asp-controller="Turns" asp-action="Index">Turnos</a>
+                                    <a class="nav-link@(turnsActive ? " active" : string.Empty)"
+                                       aria-current="@(turnsActive ? "page" : null)"
+                                       asp-area="" asp-controller="Turns" asp-action="Index">Turnos</a>
                                 </li>
                                 @if (User.IsInRole(RolesConstants.Ingreso))
                                 {
@@ -131,46 +155,57 @@
                                 @if (User.IsInRole(RolesConstants.Medico))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link" asp-area="" asp-controller="Patients" asp-action="Index">Pacientes</a>
+                                        <a class="nav-link@(patientsActive ? " active" : string.Empty)"
+                                           aria-current="@(patientsActive ? "page" : null)"
+                                           asp-area="" asp-controller="Patients" asp-action="Index">Pacientes</a>
                                     </li>
                                 }
                             }
                             else if (User.IsInRole(RolesConstants.Admin))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">
-                                        <i class="bi bi-bar-chart-fill me-1"></i>Dashboard
+                                    <a class="nav-link@(dashboardActive ? " active" : string.Empty)"
+                                       aria-current="@(dashboardActive ? "page" : null)"
+                                       asp-area="" asp-controller="Dashboard" asp-action="Index">
+                                        <i class="bi bi-bar-chart-fill me-1" aria-hidden="true"></i>Dashboard
                                     </a>
                                 </li>
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administrar</a>
+                                    <a class="nav-link dropdown-toggle@(adminActive ? " active" : string.Empty)" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administrar</a>
                                     <ul class="dropdown-menu">
                                         <li><a asp-action="ListUsers" asp-controller="Administration" class="dropdown-item">Users</a></li>
                                         <li><a asp-action="ListRoles" asp-controller="Administration" class="dropdown-item">Roles</a></li>
                                         <li><a asp-action="Index" asp-controller="Medics" class="dropdown-item">Medicos</a></li>
                                         <li><a asp-action="Index" asp-controller="TimeTurn" class="dropdown-item">Horarios</a></li>
                                         <li><hr class="dropdown-divider"></li>
-                                        <li><a asp-action="Health" asp-controller="Administration" class="dropdown-item"><i class="bi bi-heart-pulse me-1"></i>Health</a></li>
+                                        <li><a asp-action="Health" asp-controller="Administration" class="dropdown-item"><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>Health</a></li>
                                     </ul>
                                 </li>
                             }
                         </ul>
-                        <partial name="_LoginPartial" />
+                        <div class="app-topbar__actions">
+                            <partial name="_LoginPartial" />
+                        </div>
                     </div>
                 }
 
-                <button id="themeToggle" type="button" class="btn btn-outline-primary theme-toggle ms-auto ms-lg-2" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+                <button id="themeToggle" type="button" class="btn btn-outline-primary theme-toggle" aria-label="Activar modo oscuro" title="Activar modo oscuro">
                     <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
                 </button>
             </div>
-        </nav>
-        <div class="container-fluid">
-            <main role="main" class="pb-3 row">
-                @RenderBody()
-            </main>
-        </div>
+        </header>
+        <main id="main-content" role="main" class="app-main">
+            @RenderBody()
+        </main>
 
-        <div class="modal fade" id="GlobalModal" tabindex="-1" aria-hidden="true">
+        <footer class="app-footer">
+            <div class="container-fluid app-footer__inner">
+                <span><strong>Turnero</strong> — <a href="https://rinconsoftware.cloud">Rincón Software</a></span>
+                <span>Gestión de turnos y pacientes</span>
+            </div>
+        </footer>
+
+        <div class="modal fade" id="GlobalModal" tabindex="-1" aria-hidden="true" aria-labelledby="GlobalModal-title">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
 

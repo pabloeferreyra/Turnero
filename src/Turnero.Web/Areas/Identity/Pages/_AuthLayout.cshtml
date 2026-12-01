@@ -1,0 +1,44 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+
+    // standalone: pantalla completa sin shell (login, registro, recuperación).
+    // embedded:   la tarjeta vive dentro del shell, para usuarios ya logueados.
+    var embedded = ViewData["AuthEmbedded"] is true;
+    ViewData["BodyClass"] = embedded
+        ? "auth-page auth-page--embedded"
+        : "auth-page auth-page--split";
+}
+
+<div class="auth-login@(embedded ? " auth-login--embedded" : string.Empty)">
+    <div class="auth-login__card">
+
+        <aside class="auth-login__aside">
+            <div class="auth-login__brand">
+                <img class="auth-login__logo" src="~/favicon.ico" alt="" width="46" height="46" />
+                <span class="auth-login__brand-text">
+                    <strong>Turnero</strong>
+                    <span>Calchaquí · Gestión de turnos</span>
+                </span>
+            </div>
+
+            <div class="auth-login__pitch">
+                <h1>La gestión de tus turnos, en un solo lugar.</h1>
+                <p>Agenda, pacientes e historias clínicas con la información siempre actualizada.</p>
+            </div>
+
+            <p class="auth-login__legal">
+                <img class="auth-login__mark" aria-hidden="true" src="~/logo.png" alt="RS" />
+                Rincón Software · Acceso privado
+            </p>
+        </aside>
+
+        <div class="auth-login__panel">
+            @RenderBody()
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

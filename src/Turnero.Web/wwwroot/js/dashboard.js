@@ -55,9 +55,9 @@
 
     // ─── Color palette (matching site.theme.css) ──────────────
     const CHART_COLORS = [
-        '#2c698d', '#bae8e8', '#7c83e7', '#5a8fb0',
-        '#96d4d4', '#6372a7', '#717eb0', '#a9d1e1',
-        '#d4e8f0', '#e6f9f9', '#6b9fbf', '#7ab8c8',
+        '#1D65D8', '#08796F', '#4C8DFF', '#0F7B5F',
+        '#7C6CF0', '#0E7490', '#B45309', '#6D28D9',
+        '#3B82F6', '#0D9488', '#9333EA', '#A16207',
     ];
 
     function getThemeColor(property) {
@@ -280,14 +280,14 @@
                     label: 'Turnos',
                     data: counts,
                     backgroundColor: counts.map(c =>
-                        c === maxCount ? 'rgba(40, 167, 69, 0.7)' :
-                        c === minCount ? 'rgba(220, 53, 69, 0.7)' :
-                        'rgba(44, 105, 141, 0.6)'
+                        c === maxCount ? 'rgba(15, 123, 95, 0.75)' :
+                        c === minCount ? 'rgba(180, 35, 24, 0.7)' :
+                        'rgba(29, 101, 216, 0.65)'
                     ),
                     borderColor: counts.map(c =>
-                        c === maxCount ? '#28a745' :
-                        c === minCount ? '#dc3545' :
-                        '#2c698d'
+                        c === maxCount ? '#0F7B5F' :
+                        c === minCount ? '#B42318' :
+                        '#1D65D8'
                     ),
                     borderWidth: 2,
                     borderRadius: 4,
@@ -335,7 +335,7 @@
                     labels: ['Sin datos'],
                     datasets: [{
                         data: [1],
-                        backgroundColor: ['#e3f6f5'],
+                        backgroundColor: ['#EEF3FA'],
                         borderWidth: 0,
                     }]
                 },
@@ -354,7 +354,7 @@
                 labels: [`Ingresados (${accessed})`, `Pendientes (${pending})`],
                 datasets: [{
                     data: [accessed, pending],
-                    backgroundColor: ['#28a745', '#ffc107'],
+                    backgroundColor: ['#0F7B5F', '#D99A00'],
                     borderWidth: 3,
                     borderColor: getThemeColor('--turnero-surface'),
                     hoverOffset: 8,
@@ -397,7 +397,7 @@
                     label: 'Turnos',
                     data: counts,
                     backgroundColor: counts.map((c, i) =>
-                        c === maxCount ? 'rgba(40, 167, 69, 0.8)' : CHART_COLORS[i % CHART_COLORS.length]
+                        c === maxCount ? 'rgba(15, 123, 95, 0.85)' : CHART_COLORS[i % CHART_COLORS.length]
                     ),
                     borderWidth: 0,
                     borderRadius: 4,
@@ -451,11 +451,11 @@
                     label: 'Turnos',
                     data: counts,
                     backgroundColor: counts.map((c, i) =>
-                        c === maxCount ? 'rgba(40, 167, 69, 0.8)' :
-                        `rgba(44, 105, 141, ${0.4 + (c / maxCount) * 0.4})`
+                        c === maxCount ? 'rgba(15, 123, 95, 0.85)' :
+                        `rgba(29, 101, 216, ${0.4 + (c / maxCount) * 0.4})`
                     ),
                     borderColor: counts.map(c =>
-                        c === maxCount ? '#28a745' : '#2c698d'
+                        c === maxCount ? '#0F7B5F' : '#1D65D8'
                     ),
                     borderWidth: counts.map(c => c === maxCount ? 2 : 1),
                     borderRadius: 4,
@@ -513,7 +513,7 @@
         if (dates.length === 0) {
             turnsPerMedicPerDayChart = new Chart(ctx, {
                 type: 'bar',
-                data: { labels: ['Sin datos'], datasets: [{ label: '', data: [0], backgroundColor: '#e3f6f5' }] },
+                data: { labels: ['Sin datos'], datasets: [{ label: '', data: [0], backgroundColor: '#EEF3FA' }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
             });
             return;
@@ -570,7 +570,7 @@
                 type: 'line',
                 data: {
                     labels: ['Sin datos'],
-                    datasets: [{ label: 'Turnos', data: [0], borderColor: '#e3f6f5', backgroundColor: '#e3f6f5' }]
+                    datasets: [{ label: 'Turnos', data: [0], borderColor: '#EEF3FA', backgroundColor: '#EEF3FA' }]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
             });
@@ -588,10 +588,10 @@
                     {
                         label: 'Totales',
                         data: totals,
-                        borderColor: '#2c698d',
-                        backgroundColor: 'rgba(44, 105, 141, 0.08)',
+                        borderColor: '#1D65D8',
+                        backgroundColor: 'rgba(29, 101, 216, 0.08)',
                         borderWidth: 3,
-                        pointBackgroundColor: '#2c698d',
+                        pointBackgroundColor: '#1D65D8',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 5,
@@ -602,11 +602,11 @@
                     {
                         label: 'Ingresados',
                         data: weeks.map(w => w.accessed),
-                        borderColor: '#28a745',
-                        backgroundColor: 'rgba(40, 167, 69, 0.05)',
+                        borderColor: '#0F7B5F',
+                        backgroundColor: 'rgba(15, 123, 95, 0.05)',
                         borderWidth: 2,
                         borderDash: [6, 3],
-                        pointBackgroundColor: '#28a745',
+                        pointBackgroundColor: '#0F7B5F',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 4,
@@ -617,11 +617,11 @@
                     {
                         label: 'Pendientes',
                         data: weeks.map(w => w.pending),
-                        borderColor: '#ffc107',
-                        backgroundColor: 'rgba(255, 193, 7, 0.05)',
+                        borderColor: '#D99A00',
+                        backgroundColor: 'rgba(217, 154, 0, 0.05)',
                         borderWidth: 2,
                         borderDash: [3, 3],
-                        pointBackgroundColor: '#ffc107',
+                        pointBackgroundColor: '#D99A00',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 4,
@@ -632,11 +632,11 @@
                     {
                         label: `Prom. móvil (${period} sem)`,
                         data: movingAvg,
-                        borderColor: '#e36c2c',
+                        borderColor: '#B45309',
                         backgroundColor: 'transparent',
                         borderWidth: 3,
                         borderDash: [],
-                        pointBackgroundColor: '#e36c2c',
+                        pointBackgroundColor: '#B45309',
                         pointBorderColor: '#fff',
                         pointBorderWidth: 2,
                         pointRadius: 4,
@@ -711,9 +711,9 @@
             if (variation !== null) {
                 const isUp = variation > 0;
                 const isDown = variation < 0;
-                const color = isUp ? '#28a745' : isDown ? '#dc3545' : '#6c757d';
+                const tone = isUp ? 'up' : isDown ? 'down' : 'flat';
                 const arrow = isUp ? '▲' : isDown ? '▼' : '◆';
-                varHtml = `<span style="color: ${color}; font-weight: 600; font-size: 0.85em;">${arrow} ${Math.abs(variation)}%</span>`;
+                varHtml = `<span class="app-trend app-trend--${tone}">${arrow} ${Math.abs(variation)}%</span>`;
             }
 
             // Moving average indicator
@@ -723,25 +723,25 @@
                 const above = w.total > ma;
                 const below = w.total < ma;
                 const diff = Math.round(((w.total - ma) / ma) * 100);
-                const color = above ? '#28a745' : below ? '#dc3545' : '#6c757d';
+                const tone = above ? 'up' : below ? 'down' : 'flat';
                 const arrow = above ? '↗' : below ? '↘' : '→';
-                maHtml = `<span title="${escapeHtml(w.label)}: ${w.total} turnos vs tendencia ${ma}" style="white-space: nowrap;">
-                    <span style="color: #e36c2c; font-weight: 600;">${ma}</span>
-                    <span style="color: ${color}; font-size: 0.8em; margin-left: 2px;">${arrow} ${Math.abs(diff)}%</span>
+                maHtml = `<span class="app-ma" title="${escapeHtml(w.label)}: ${w.total} turnos vs tendencia ${ma}">
+                    <span class="app-ma__value">${ma}</span>
+                    <span class="app-trend app-trend--sm app-trend--${tone}">${arrow} ${Math.abs(diff)}%</span>
                 </span>`;
             }
 
             return `
             <tr>
                 <td class="fw-semibold">${escapeHtml(w.label)}</td>
-                <td><span class="badge" style="background-color: #2c698d;">${w.total}</span></td>
+                <td><span class="app-badge app-badge--info">${w.total}</span></td>
                 <td class="text-center">${varHtml}</td>
                 <td>${maHtml}</td>
-                <td>${w.accessed > 0 ? `<span class="badge bg-success">${w.accessed}</span>` : '<span class="text-muted">0</span>'}</td>
-                <td>${w.pending > 0 ? `<span class="badge bg-warning text-dark">${w.pending}</span>` : '<span class="text-muted">0</span>'}</td>
-                <td class="fw-bold" style="color: var(--turnero-text);">${w.avgPerDay}</td>
+                <td>${w.accessed > 0 ? `<span class="app-badge app-badge--success">${w.accessed}</span>` : '<span class="text-muted">0</span>'}</td>
+                <td>${w.pending > 0 ? `<span class="app-badge app-badge--warning">${w.pending}</span>` : '<span class="text-muted">0</span>'}</td>
+                <td class="fw-bold">${w.avgPerDay}</td>
                 <td>${w.daysInRange}</td>
-                <td>${escapeHtml(w.busiestDay)} <span class="badge bg-info text-dark">${w.busiestDayCount}</span></td>
+                <td>${escapeHtml(w.busiestDay)} <span class="app-badge app-badge--neutral">${w.busiestDayCount}</span></td>
             </tr>`;
         }).join('');
     }
@@ -769,9 +769,9 @@
             if (variation !== null) {
                 const isUp = variation > 0;
                 const isDown = variation < 0;
-                const color = isUp ? '#28a745' : isDown ? '#dc3545' : '#6c757d';
+                const tone = isUp ? 'up' : isDown ? 'down' : 'flat';
                 const arrow = isUp ? '▲' : isDown ? '▼' : '◆';
-                varHtml = `<span style="color: ${color}; font-weight: 600; font-size: 0.85em;">${arrow} ${Math.abs(variation)}%</span>`;
+                varHtml = `<span class="app-trend app-trend--${tone}">${arrow} ${Math.abs(variation)}%</span>`;
             }
 
             // Moving average indicator (2-month)
@@ -781,25 +781,25 @@
                 const above = m.total > ma;
                 const below = m.total < ma;
                 const diff = Math.round(((m.total - ma) / ma) * 100);
-                const color = above ? '#28a745' : below ? '#dc3545' : '#6c757d';
+                const tone = above ? 'up' : below ? 'down' : 'flat';
                 const arrow = above ? '↗' : below ? '↘' : '→';
-                maHtml = `<span title="${escapeHtml(m.label)}: ${m.total} turnos vs tendencia ${ma}" style="white-space: nowrap;">
-                    <span style="color: #e36c2c; font-weight: 600;">${ma}</span>
-                    <span style="color: ${color}; font-size: 0.8em; margin-left: 2px;">${arrow} ${Math.abs(diff)}%</span>
+                maHtml = `<span class="app-ma" title="${escapeHtml(m.label)}: ${m.total} turnos vs tendencia ${ma}">
+                    <span class="app-ma__value">${ma}</span>
+                    <span class="app-trend app-trend--sm app-trend--${tone}">${arrow} ${Math.abs(diff)}%</span>
                 </span>`;
             }
 
             return `
             <tr>
                 <td class="fw-semibold">${escapeHtml(m.label)}</td>
-                <td><span class="badge" style="background-color: #2c698d;">${m.total}</span></td>
+                <td><span class="app-badge app-badge--info">${m.total}</span></td>
                 <td class="text-center">${varHtml}</td>
                 <td>${maHtml}</td>
-                <td>${m.accessed > 0 ? `<span class="badge bg-success">${m.accessed}</span>` : '<span class="text-muted">0</span>'}</td>
-                <td>${m.pending > 0 ? `<span class="badge bg-warning text-dark">${m.pending}</span>` : '<span class="text-muted">0</span>'}</td>
-                <td class="fw-bold" style="color: var(--turnero-text);">${m.avgPerDay}</td>
+                <td>${m.accessed > 0 ? `<span class="app-badge app-badge--success">${m.accessed}</span>` : '<span class="text-muted">0</span>'}</td>
+                <td>${m.pending > 0 ? `<span class="app-badge app-badge--warning">${m.pending}</span>` : '<span class="text-muted">0</span>'}</td>
+                <td class="fw-bold">${m.avgPerDay}</td>
                 <td>${m.daysInRange}</td>
-                <td>${escapeHtml(m.busiestDay)} <span class="badge bg-info text-dark">${m.busiestDayCount}</span></td>
+                <td>${escapeHtml(m.busiestDay)} <span class="app-badge app-badge--neutral">${m.busiestDayCount}</span></td>
             </tr>`;
         }).join('');
     }
@@ -831,19 +831,19 @@
                     : null;
 
                 const accessedBadge = day.accessed > 0
-                    ? `<span class="badge bg-success">${day.accessed}</span>`
+                    ? `<span class="app-badge app-badge--success">${day.accessed}</span>`
                     : `<span class="text-muted">0</span>`;
                 const pendingBadge = day.pending > 0
-                    ? `<span class="badge bg-warning text-dark">${day.pending}</span>`
+                    ? `<span class="app-badge app-badge--warning">${day.pending}</span>`
                     : `<span class="text-muted">0</span>`;
 
                 html += `<tr>
                     <td>${escapeHtml(day.displayDate)}</td>
-                    <td><span class="badge" style="background-color: #2c698d;">${day.total}</span></td>
+                    <td><span class="app-badge app-badge--info">${day.total}</span></td>
                     <td>${accessedBadge}</td>
                     <td>${pendingBadge}</td>
                     <td>${busiest ? escapeHtml(busiest.name) : '-'}</td>
-                    <td>${busiest ? `<span class="badge" style="background-color: #bae8e8; color: #272643;">${busiest.count}</span>` : '-'}</td>
+                    <td>${busiest ? `<span class="app-badge app-badge--neutral">${busiest.count}</span>` : '-'}</td>
                 </tr>`;
             });
         }

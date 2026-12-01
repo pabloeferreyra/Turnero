@@ -1,14 +1,20 @@
-﻿@using Turnero.Web.Models
+@using Turnero.Web.Models
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
 <div class="agenda-toolbar d-flex align-items-center mb-3">
     <div>
-        <button id="btnExportExcel" class="btn btn-outline-primary">Exportar Excel</button>
+        <button type="button" id="btnExportExcel" class="btn btn-outline-primary">
+            <i class="bi bi-file-earmark-excel" aria-hidden="true"></i>
+            Exportar Excel
+        </button>
     </div>
     <div>
-        <button id="btnExportPdf" class="btn btn-outline-primary">Exportar PDF</button>
+        <button type="button" id="btnExportPdf" class="btn btn-outline-primary">
+            <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+            Exportar PDF
+        </button>
     </div>
 </div>
 <div class="agenda-heading">

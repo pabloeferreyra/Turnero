@@ -1,52 +1,67 @@
-﻿@model PatientDTO
+@model PatientDTO
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 @{
-	ViewData["Title"] = "Pacientes ";
-	string[] methods = ["Index", "Edit", "Create"];
-	string paModalUrl = string.Format("/Patients/{0}", methods[2]);
+    ViewData["Title"] = "Pacientes";
+    string[] methods = ["Index", "Edit", "Create"];
+    string paModalUrl = string.Format("/Patients/{0}", methods[2]);
 }
 <script>
-	window.reloadPatients = () => {
-		window.reloadPatientsTable?.();
-	};
+    window.reloadPatients = () => {
+        window.reloadPatientsTable?.();
+    };
 </script>
 
- <div class="back container-fluid">
-	<div class="form-group row">
-		<div class="col-lg-8 col-md-8 col-sm-12">
-			<input id="searchBox" name="NameOrDni" type="text" class="form-control" placeholder="Nombre o Dni" />
-		</div>
-		<div class="col-lg-2 col-md-6 col-sm-12">
-			<button class="form-control btn btn-primary" id="btnSearch">Buscar</button>
-		</div>
-		@{
-			if (SignInManager.IsSignedIn(User)) {
-				<div class="col-lg-2 col-md-6 col-sm-12">
-					<button type="button" data-open-modal 
-					data-modal-id="GlobalModal" 
-					data-url="@paModalUrl" 
-					data-title="Nuevo Paciente" 
-					class="form-control btn btn-secondary">Nuevo Paciente</button>
-				</div>
-			}
-		}
-	</div>
-	<div class="row">
-		<div id="control" class="col"></div>
-	</div>
-		
+<div class="app-page-header">
+    <div>
+        <span class="app-page-header__eyebrow">Historia clínica</span>
+        <h1 class="app-page-header__title">Pacientes</h1>
+        <p class="app-page-header__subtitle">
+            Buscá por nombre o DNI y accedé a la ficha clínica de cada paciente.
+        </p>
+    </div>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <div class="app-page-header__actions">
+            <button type="button"
+                    data-open-modal
+                    data-modal-id="GlobalModal"
+                    data-url="@paModalUrl"
+                    data-title="Nuevo paciente"
+                    class="btn btn-primary">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                Nuevo paciente
+            </button>
+        </div>
+    }
 </div>
-<div class="back contianer-fluid" id="PatientsPartial">
-	<partial name="_Table" />
+
+<div class="app-toolbar patient-filters">
+    <div class="patient-filters__field">
+        <label class="form-label" for="searchBox">Nombre o DNI</label>
+        <input id="searchBox" name="NameOrDni" type="text" class="form-control"
+               placeholder="Buscar por nombre o DNI" autocomplete="off" />
+    </div>
+    <div class="app-toolbar__actions">
+        <button type="button" class="btn btn-primary" id="btnSearch">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            Buscar
+        </button>
+    </div>
+</div>
+
+<div class="app-card" id="PatientsPartial">
+    <div class="app-card__body">
+        <partial name="_Table" />
+    </div>
 </div>
 
 @section Scripts {
-	<script src="~/js/patients.js" asp-append-version="true"></script>
-	<script src="~/js/visits.js" asp-append-version="true"></script>
-	<script src="~/js/allergies.js" asp-append-version="true"></script>
-	<script src="~/js/personalBackground.js" asp-append-version="true"></script>
-	@{
-		await Html.RenderPartialAsync("_ValidationScriptsPartial");
-	}
+    <script src="~/js/patients.js" asp-append-version="true"></script>
+    <script src="~/js/visits.js" asp-append-version="true"></script>
+    <script src="~/js/allergies.js" asp-append-version="true"></script>
+    <script src="~/js/personalBackground.js" asp-append-version="true"></script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

@@ -1,4 +1,4 @@
-@using Microsoft.AspNetCore.Identity
+﻿@using Microsoft.AspNetCore.Identity
 @model IEnumerable<IdentityRole>
 @{
     ViewData["Title"] = "Roles";
@@ -7,7 +7,7 @@
 
 <div class="container-fluid management-page">
     <div class="agenda-toolbar mb-3">
-        <a asp-area="" asp-controller="Administration" asp-action="CreateRole" class="btn btn-primary">Nuevo rol</a>
+        <a asp-area="" asp-controller="Administration" asp-action="CreateRole" class="btn btn-primary"><i class="bi bi-shield-plus" aria-hidden="true"></i> Nuevo rol</a>
     </div>
     <div class="agenda-heading">
         <div>
@@ -28,7 +28,7 @@
                         <div class="agenda-card__details">ID: @role.Id</div>
                     </div>
                     <form asp-action="DeleteRole" asp-route-id="@role.Id" method="post" class="management-item__actions">
-                        <a asp-action="EditRole" asp-controller="Administration" asp-route-id="@role.Id" class="btn btn-outline-primary">Editar</a>
+                        <a asp-action="EditRole" asp-controller="Administration" asp-route-id="@role.Id" class="btn btn-outline-primary"><i class="bi bi-pencil-square" aria-hidden="true"></i> Editar</a>
                         <span id="deleteSpan_@role.Id">
                             <button type="button" class="btn btn-danger" onclick="confirmDelete('@role.Id', true)">Eliminar</button>
                         </span>
@@ -53,5 +53,5 @@
 </div>
 
 @section Scripts {
-    <script src="~/js/Users.js"></script>
+    <script src="~/js/Users.js" asp-append-version="true"></script>
 }

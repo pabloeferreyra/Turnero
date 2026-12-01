@@ -1,10 +1,11 @@
 // service-worker.js
 // Versión del caché — incrementar al cambiar los archivos cacheados
-const CACHE_NAME = 'turnero-static-v6';
+const CACHE_NAME = 'turnero-static-v7';
 
 // Rutas locales de activos estáticos que se precachearán durante la instalación
 const PRECACHE_PATHS = [
   '/offline.html',
+  '/css/site.theme.css',
   '/css/site.css',
   '/css/Login.css',
   '/css/table.css',
@@ -22,6 +23,14 @@ const PRECACHE_PATHS = [
  * Determina si la solicitud corresponde a un activo estático (CSS, JS, imágenes,
  * fuentes, manifest) que debe servirse con estrategia cache-first.
  */
+/**
+ * CSS y JS: se piden siempre a la red para no servir una versión vieja del
+ * diseño después de un despliegue. La caché queda como respaldo offline.
+ */
+function isCodeAsset(url) {
+  return /\.(css|js)$/i.test(url.pathname);
+}
+
 function isStaticAsset(url) {
   const path = url.pathname;
   // Coincidir con rutas de precaché
@@ -76,7 +85,32 @@ self.addEventListener('fetch', function (event) {
   const url = new URL(event.request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // ── Estrategia Cache-First para activos estáticos ────────────────────────
+  // ── Estrategia Network-First para CSS y JS ───────────────────────────────
+  if (isCodeAsset(url)) {
+    event.respondWith(
+      fetch(event.request).then(function (networkResponse) {
+        if (networkResponse && networkResponse.status === 200) {
+          var responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(event.request, responseClone);
+          });
+        }
+        return networkResponse;
+      }).catch(function (error) {
+        console.warn('Service Worker: Sin red para', url.href, '- usando caché', error);
+        // ignoreSearch: el precaché guarda las rutas sin ?v=hash
+        return caches.match(event.request, { ignoreSearch: true }).then(function (cachedResponse) {
+          return cachedResponse || new Response('Error de conexión', {
+            status: 503,
+            statusText: 'Service Unavailable'
+          });
+        });
+      })
+    );
+    return;
+  }
+
+  // ── Estrategia Cache-First para imágenes y fuentes ──────────────────────
   if (isStaticAsset(url)) {
     event.respondWith(
       caches.match(event.request).then(function (cachedResponse) {

@@ -1,7 +1,7 @@
  <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <UserSecretsId>aspnet-Turnero-1D8EA02B-D124-439A-B5F8-DE2044EFFABA</UserSecretsId>
 	  <AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
     <CopyRefAssembliesToPublishDirectory>false</CopyRefAssembliesToPublishDirectory>
@@ -22,9 +22,9 @@
 		<PublishReadyToRun>true</PublishReadyToRun>
 		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
 		<Title>Turnero</Title>
-		<Company>PF Software</Company>
-		<Copyright>2023 - PF Software</Copyright>
-		<PackageProjectUrl>turnero.dev.ar</PackageProjectUrl>
+		<Company>Rincón Software</Company>
+		<Copyright>2023 - Rincón Software</Copyright>
+		<PackageProjectUrl>turnero.rinconsoftware.cloud</PackageProjectUrl>
 		<IncludeSymbols>True</IncludeSymbols>
 		<GenerateDocumentationFile>False</GenerateDocumentationFile>
 		<ProduceReferenceAssembly>False</ProduceReferenceAssembly>
@@ -58,16 +58,16 @@
 
 <ItemGroup>
     <PackageReference Include="ClosedXML" Version="0.105.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
-    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.15" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.15" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.0" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
-    <PackageReference Include="QuestPDF" Version="2026.9.1" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -85,10 +85,7 @@
       <GitSuffix Condition="'$(GitCommitHash)' != ''">+$(GitCommitHash)</GitSuffix>
       <FullInformationalVersion>$(Version)$(GitSuffix)</FullInformationalVersion>
     </PropertyGroup>
-    <WriteLinesToFile
-      File="$(IntermediateOutputPath)AssemblyInfo.g.cs"
-      Lines="// &lt;auto-generated&gt;&#xd;&#xa;// Git commit: $(GitCommitHash)&#xd;&#xa;// &lt;/auto-generated&gt;&#xd;&#xa;[assembly: System.Reflection.AssemblyInformationalVersionAttribute(&quot;$(FullInformationalVersion)&quot;)]"
-      Overwrite="true" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)AssemblyInfo.g.cs" Lines="// &lt;auto-generated&gt;&#xD;&#xA;// Git commit: $(GitCommitHash)&#xD;&#xA;// &lt;/auto-generated&gt;&#xD;&#xA;[assembly: System.Reflection.AssemblyInformationalVersionAttribute(&quot;$(FullInformationalVersion)&quot;)]" Overwrite="true" />
     <ItemGroup>
       <Compile Remove="$(IntermediateOutputPath)AssemblyInfo.g.cs" />
       <Compile Include="$(IntermediateOutputPath)AssemblyInfo.g.cs" />
