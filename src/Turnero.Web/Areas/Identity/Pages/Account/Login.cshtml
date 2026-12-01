@@ -3,52 +3,34 @@
 
 @{
     ViewData["Title"] = "Ingresar";
+    Layout = "/Areas/Identity/Pages/_AuthLayout.cshtml";
 }
 
-<link rel="stylesheet" href="~/css/Login.css" />
-      <div class="container py-5 h-100">
-        <div class="row d-flex justify-content-center align-items-center h-100">
-            
-            <div class="col-12 col-md-8 col-lg-8 col-xl-8">
-                <div class="card shadow-2-strong" style="border-radius: 1.5rem;">
-                    <div class="card-header" style="border: none;">
-                        <h5> Bienvenido a Turnero - Calchaqui, por favor ingrese sus credenciales a continuación</h5>
-                    </div>
-                    <div class="card-body row">
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-6">
-                            <img class="rounded mx-auto d-block" id="login-icon" src="~/favicon.ico" />
-                        </div>
-                        <div class="col-sm-12 col-sm-12 col-md-12 col-lg-6 text-center">
-                            <form id="account" method="post">
-                                <div asp-validation-summary="All" class="text-danger"></div>
-                                <div class="form-outline mb-4">
-                                    <input asp-for="Input.User" class="form-control form-control-lg" placeholder="User" />
-                                
-                                    <span asp-validation-for="Input.User" class="text-danger"></span>
-                                </div>
-                                <div class="form-outline mb-4">
-                                    <input asp-for="Input.Password" class="form-control form-control-lg" placeholder="Password" />
-                                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                                </div>
-                                <div class="form-group row d-md-flex justify-content-md-end">
-                                    <div class="col-4">
-                                        <button type="submit" class="btn btn-primary btn-lg btn-block">Ingresar</button>
-                                    </div>
-                                    <div class="col-8">
-                                        <a class="btn btn-danger btn-lg btn-block" id="forgot-password" asp-page="./ForgotPassword">Recuperar</a>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 d-flex justify-content-end">
-                    <a id="help" href="mailto:pabloeferreyra@gmail.com?subject=Solicito%20asistencia%20con%20turnero&body=Hola%20Pablo,%0D%0A%0D%0ANecesito%20asistencia%20con%20el%20sistema%20de%20turnero.%0D%0A%0D%0AGracias%20de%20antemano,%0D%0ATu%20nombre" target="_blank">ayuda</a>
-                </div>
-            </div>
-        </div>
+<h2 class="auth-login__title">Ingresar</h2>
+<p class="auth-login__subtitle">Accedé con tu usuario y contraseña para continuar.</p>
+
+<form id="account" method="post" class="auth-login__form">
+    <div asp-validation-summary="All" class="text-danger auth-login__alert"></div>
+
+    <div class="auth-login__field">
+        <label asp-for="Input.User" class="form-label">Usuario o correo</label>
+        <input asp-for="Input.User" class="form-control form-control-lg" autocomplete="username" placeholder="nombre@correo.com" />
+        <span asp-validation-for="Input.User" class="text-danger auth-login__error"></span>
     </div>
 
+    <div class="auth-login__field">
+        <label asp-for="Input.Password" class="form-label">Contraseña</label>
+        <input asp-for="Input.Password" class="form-control form-control-lg" autocomplete="current-password" placeholder="••••••••" />
+        <span asp-validation-for="Input.Password" class="text-danger auth-login__error"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-100 auth-login__submit">Ingresar</button>
+
+    <div class="auth-login__links">
+        <a id="forgot-password" asp-page="./ForgotPassword">¿Olvidaste tu contraseña?</a>
+        <a id="help" href="mailto:pabloeferreyra@gmail.com?subject=Solicito%20asistencia%20con%20turnero&body=Hola%20Pablo,%0D%0A%0D%0ANecesito%20asistencia%20con%20el%20sistema%20de%20turnero.%0D%0A%0D%0AGracias%20de%20antemano,%0D%0ATu%20nombre" target="_blank" rel="noopener">¿Necesitás ayuda?</a>
+    </div>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

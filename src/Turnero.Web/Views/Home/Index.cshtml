@@ -1,15 +1,50 @@
-﻿@model List<int>
+@model List<int>
 @{
-    ViewData["Title"] = "Incio ";
+    ViewData["Title"] = "Inicio";
+    var accessedToday = Model.Count > 0 ? Model[0] : 0;
+    var pendingToday = Model.Count > 1 ? Model[1] : 0;
 }
-<div class="container">
-    <div class="text-center">
-        <h1 class="display-4">Hola de nuevo, @User.Identity.Name</h1>
-        
-        <img class="rounded mx-auto d-block" src="~/favicon.webp" />
+
+<div class="app-page-header">
+    <div>
+        <span class="app-page-header__eyebrow">Panel general</span>
+        <h1 class="app-page-header__title">Hola de nuevo, @User.Identity.Name</h1>
+        <p class="app-page-header__subtitle">
+            Este es el resumen de turnos de hoy en Turnero.
+        </p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="app-stat-card">
+            <span class="app-stat-card__label">Turnos ingresados hoy</span>
+            <span class="app-stat-card__value">@accessedToday</span>
+            <span class="app-stat-card__meta">Pacientes que ya se presentaron</span>
         </div>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+        <div class="app-stat-card">
+            <span class="app-stat-card__label">Turnos pendientes hoy</span>
+            <span class="app-stat-card__value">@pendingToday</span>
+            <span class="app-stat-card__meta">Turnos que aún no registraron ingreso</span>
+        </div>
+    </div>
+</div>
+
+<div class="app-card app-home__welcome">
+    <div class="app-card__body">
+        <div class="app-home__welcome-icon">
+            <i class="bi bi-calendar2-heart" aria-hidden="true"></i>
+        </div>
+        <div>
+            <h2 class="app-card__title">Bienvenido a Turnero</h2>
+            <p class="app-card__subtitle">
+                Gestioná la agenda del día, los pacientes y la disponibilidad de cada profesional desde el menú superior.
+            </p>
+        </div>
+    </div>
 </div>
 
 @section scripts{
 }
-

@@ -15,7 +15,7 @@
 
         const pid = resolvePatientId();
         if (!pid) {
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay vacunas para mostrar.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center">No hay vacunas para mostrar.</td></tr>';
             document.querySelector('#vaccines-pagination').innerHTML = '';
             document.querySelector('#pageInfoVaccines').textContent = '';
             return;
@@ -61,7 +61,7 @@
         const tbody = document.querySelector('#vaccines-body');
         tbody.innerHTML = "";
         if (!currentData.length) {
-            tbody.innerHTML = '<tr><td colspan="5" class="text-center">No hay vacunas para mostrar.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center">No hay vacunas para mostrar.</td></tr>';
             return;
         }
 

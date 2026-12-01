@@ -1,4 +1,4 @@
-@model IEnumerable<Medic>
+﻿@model IEnumerable<Medic>
 @{
     ViewData["Title"] = "Médicos";
     var medics = Model.ToList();
@@ -6,7 +6,7 @@
 
 <div class="container-fluid management-page">
     <div class="agenda-toolbar mb-3">
-        <a asp-action="Create" class="btn btn-primary">Nuevo médico</a>
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-person-plus" aria-hidden="true"></i> Nuevo médico</a>
     </div>
     <div class="agenda-heading">
         <div>
@@ -27,9 +27,9 @@
                         <div class="agenda-card__details">ID: @medic.Id</div>
                     </div>
                     <form asp-action="Delete" asp-route-id="@medic.Id" method="post" class="management-item__actions">
-                        <a asp-action="Edit" asp-controller="Medics" asp-route-id="@medic.Id" class="btn btn-outline-primary">Editar</a>
+                        <a asp-action="Edit" asp-controller="Medics" asp-route-id="@medic.Id" class="btn btn-outline-primary"><i class="bi bi-pencil-square" aria-hidden="true"></i> Editar</a>
                         <span id="deleteSpan_@medic.Id">
-                            <button type="button" class="btn btn-danger" onclick="confirmDelete('@medic.Id', true)">Eliminar</button>
+                            <button type="button" class="btn btn-danger" onclick="confirmDelete('@medic.Id', true)"><i class="bi bi-trash" aria-hidden="true"></i> Eliminar</button>
                         </span>
                         <span id="confirmDeleteSpan_@medic.Id" style="display:none">
                             <span>¿Seguro que querés eliminar este médico?</span>
@@ -52,5 +52,5 @@
 </div>
 
 @section Scripts {
-    <script src="~/js/Medics.js"></script>
+    <script src="~/js/Medics.js" asp-append-version="true"></script>
 }

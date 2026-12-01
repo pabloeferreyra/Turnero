@@ -1,5 +1,8 @@
 ﻿@{
     Layout = "/Views/Shared/_Layout.cshtml";
+    // La página puede pedir una variante del fondo de autenticación;
+    // si no lo hace, se mantiene el comportamiento anterior.
+    ViewData["BodyClass"] ??= "auth-page";
 }
 
 @RenderBody()

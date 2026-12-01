@@ -1,29 +1,30 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Profile";
+    ViewData["Title"] = "Perfil";
     ViewData["ActivePage"] = ManageNavPages.Index;
 }
 
-<h4>@ViewData["Title"]</h4>
+<h2 class="auth-login__title">@ViewData["Title"]</h2>
+<p class="auth-login__subtitle">Revisá y actualizá los datos de contacto de tu cuenta.</p>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
-<div class="row">
-    <div class="col-md-6">
-        <form id="profile-form" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Username"></label>
-                <input asp-for="Username" class="form-control" disabled />
-            </div>
-            <div class="form-group">
-                <label asp-for="Input.PhoneNumber"></label>
-                <input asp-for="Input.PhoneNumber" class="form-control" />
-                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
-            </div>
-            <button id="update-profile-button" type="submit" class="btn btn-primary">Save</button>
-        </form>
+
+<form id="profile-form" method="post" class="auth-login__form">
+    <div asp-validation-summary="ModelOnly" class="text-danger auth-login__alert"></div>
+
+    <div class="auth-login__field">
+        <label asp-for="Username" class="form-label">Usuario</label>
+        <input asp-for="Username" class="form-control" disabled />
     </div>
-</div>
+
+    <div class="auth-login__field">
+        <label asp-for="Input.PhoneNumber" class="form-label">Teléfono</label>
+        <input asp-for="Input.PhoneNumber" class="form-control" autocomplete="tel" />
+        <span asp-validation-for="Input.PhoneNumber" class="text-danger auth-login__error"></span>
+    </div>
+
+    <button id="update-profile-button" type="submit" class="btn btn-primary auth-login__submit">Guardar cambios</button>
+</form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

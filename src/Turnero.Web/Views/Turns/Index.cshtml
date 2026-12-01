@@ -2,87 +2,90 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 @{
-
-    ViewData["Title"] = "Turnos ";
+    ViewData["Title"] = "Turnos";
     string[] methods = ["Index", "Edit", "Create"];
     string tuModalUrl = string.Format("/Turns/{0}", methods[2]);
-    // string edModalUrl = string.Format("/TUrns/{0}?id={1}", methods[1], Model.id);
-
 }
 
-
-<div class="back container-fluid">
-    <div class="form-group row">
-        <div class="col-md-2 col-sm-12">
-            <input id="DateTurn" type="text" class="form-control" placeholder="Selecciona una fecha" />
-        </div>
-        <div class="col-md-3 col-sm-12">
-            @if (Model.IsMedic)
-            {
-                <select id="Medics" title="Medico" class="form-control" asp-items="@Model.MedicSelectList" disabled>
-                    <option value="@Model.MedicId" selected>@User.Identity.Name</option>
-                </select>
-            }
-            else
-            {
-                <select id="Medics" title="Medico" class="form-control" asp-items="@Model.MedicSelectList">
-                    <option value="" selected>== Seleccione un profesional ==</option>
-                </select>
-            }
-        </div>
-        <div class="col-md-2 col-sm-12">
-            <button class="form-control btn btn-primary" id="btnSearch">Buscar</button>
-        </div>
-        @{
-            if (SignInManager.IsSignedIn(User)) {
-                <div class="col-md-3 col-sm-12">
-                    <button data-open-modal 
+<div class="app-page-header">
+    <div>
+        <span class="app-page-header__eyebrow">Agenda</span>
+        <h1 class="app-page-header__title">Turnos</h1>
+        <p class="app-page-header__subtitle">
+            Consultá los turnos por fecha y profesional, registrá ingresos y gestioná la agenda del día.
+        </p>
+    </div>
+    <div class="app-page-header__actions">
+        @if (SignInManager.IsSignedIn(User))
+        {
+            <button data-open-modal
                     data-modal-id="GlobalModal"
-                    data-url="@tuModalUrl" 
-                    type="button" id="createTurn" 
-                    class="form-control btn btn-secondary">
-                    Nuevo Turno
-                    </button>
-                </div>
-            }
+                    data-url="@tuModalUrl"
+                    data-title="Nuevo turno"
+                    type="button" id="createTurn"
+                    class="btn btn-primary">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                Nuevo turno
+            </button>
         }
     </div>
-    <div class="row">
-            
-            
-        <div id="control" class="col"></div>
+</div>
+
+<div class="app-toolbar turn-filters">
+    <div class="turn-filters__field">
+        <label class="form-label" for="DateTurn">Fecha</label>
+        <input id="DateTurn" type="text" class="form-control"
+               placeholder="Seleccioná una fecha" autocomplete="off" />
     </div>
 
-    <!-- Modal -->
-   
-    
-    <div class="modal modal-lg fade" id="Edit" role="dialog">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Editar turno para @Html.DisplayFor(model => model.Name)</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div id="EditFormContent">
-                </div>
-            </div>
+    <div class="turn-filters__field">
+        <label class="form-label" for="Medics">Profesional</label>
+        @if (Model.IsMedic)
+        {
+            <select id="Medics" title="Médico" class="form-control" asp-items="@Model.MedicSelectList" disabled>
+                <option value="@Model.MedicId" selected>@User.Identity.Name</option>
+            </select>
+        }
+        else
+        {
+            <select id="Medics" title="Médico" class="form-control" asp-items="@Model.MedicSelectList">
+                <option value="" selected>== Seleccione un profesional ==</option>
+            </select>
+        }
+    </div>
 
+    <div class="app-toolbar__actions">
+        <button type="button" class="btn btn-primary" id="btnSearch">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            Buscar
+        </button>
+    </div>
+</div>
+
+<div id="control" class="turn-panel-extra"></div>
+
+<!-- Modal legacy de edición (no utilizado por la agenda actual) -->
+<div class="modal modal-lg fade" id="Edit" role="dialog">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar turno para @Html.DisplayFor(model => model.Name)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div id="EditFormContent">
+            </div>
         </div>
     </div>
-
-</div>
-<div class="back container-fluid" id="TurnsPartial">
-
-            <partial name="_TurnsPartial" />
-    
 </div>
 
-
+<div id="TurnsPartial" class="turn-panel">
+    <partial name="_TurnsPartial" />
+</div>
 
 @section scripts{
     <script src="~/js/turn.js" asp-append-version="true"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/9.0.6/signalr.min.js"></script>
-    <script src="~/js/signalR.js"></script>
+    <script src="~/js/signalR.js" asp-append-version="true"></script>
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

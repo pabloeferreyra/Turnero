@@ -2,22 +2,29 @@
 @model ErrorModel
 @{
     ViewData["Title"] = "Error";
+    Layout = "/Areas/Identity/Pages/_AuthLayout.cshtml";
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h2 class="auth-login__title">Ocurrió un error</h2>
+<p class="auth-login__subtitle">No pudimos procesar tu solicitud. Volvé a intentarlo en unos minutos.</p>
 
 @if (Model.ShowRequestId)
 {
-    <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    <p class="auth-login__meta">
+        <strong>ID de la solicitud:</strong> <code>@Model.RequestId</code>
     </p>
 }
 
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
-</p>
-<p>
-    <strong>Development environment should not be enabled in deployed applications</strong>, as it can result in sensitive information from exceptions being displayed to end users. For local debugging, development environment can be enabled by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>, and restarting the application.
+<div class="auth-login__note">
+    <h3>Modo desarrollo</h3>
+    <p>
+        Si cambiás el entorno a <strong>Development</strong> vas a ver información más detallada del error.
+        Este modo no debe estar habilitado en producción, porque puede exponer datos sensibles.
+        Para depurar de forma local, definí la variable de entorno <strong>ASPNETCORE_ENVIRONMENT</strong>
+        en <strong>Development</strong> y reiniciá la aplicación.
+    </p>
+</div>
+
+<p class="auth-login__alt">
+    <a asp-area="" asp-controller="Home" asp-action="Index">Volver a la aplicación</a>
 </p>

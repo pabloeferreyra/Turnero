@@ -1,52 +1,52 @@
 @model TurnEditViewModel
-<form id="EditForm">
+<form id="EditForm" class="turn-form">
     <div class="modal-body row">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
         <input type="hidden" asp-for="Id" />
         <div class="form-group col-md-4 col-sm-12">
-            <label asp-for="Name" class="control-label"></label>
+            <label asp-for="Name" class="form-label"></label>
             <input asp-for="Name" class="form-control" />
-            <span asp-validation-for="Name" class="text-danger"></span>
+            <span asp-validation-for="Name" class="text-danger turn-form__error"></span>
         </div>
         <div class="form-group col-md-4 col-sm-12">
-            <label asp-for="Dni" class="control-label"></label>
+            <label asp-for="Dni" class="form-label" for="DniEdit"></label>
             <input asp-for="Dni" id="DniEdit" class="form-control" />
-            <span asp-validation-for="Dni" class="text-danger"></span>
+            <span asp-validation-for="Dni" class="text-danger turn-form__error"></span>
         </div>
         <div class="form-group col-md-4 col-sm-12">
-            <label asp-for="MedicName" class="control-label"></label>
+            <label asp-for="MedicName" class="form-label" for="medicIdEdit"></label>
             <select asp-for="MedicId" id="medicIdEdit"
                     class="form-control medicId"
                     asp-items="@Model.MedicSelectList"></select>
         </div>
         <div class="form-group col-md-4 col-sm-12">
-            <label asp-for="Date" class="control-label"></label>
-            <input asp-for="Date" id="DateTurnEdit" type="text" class="form-control" />
-            <span asp-validation-for="Date" class="text-danger"></span>
+            <label asp-for="Date" class="form-label" for="DateTurnEdit"></label>
+            <input asp-for="Date" id="DateTurnEdit" type="text" class="form-control" autocomplete="off" />
+            <span asp-validation-for="Date" class="text-danger turn-form__error"></span>
         </div>
         <div class="form-group col-md-4 col-sm-12">
-            <label asp-for="Time" class="control-label"></label>
+            <label asp-for="Time" class="form-label" for="TimeIdEdit"></label>
             <select asp-for="TimeId" id="TimeIdEdit"
                     class="form-control timeId"
                     asp-items="@Model.TimeSelectList"></select>
         </div>
         <div class="form-group col-md-6 col-sm-12">
-            <label asp-for="SocialWork" class="control-label"></label>
+            <label asp-for="SocialWork" class="form-label"></label>
             <input asp-for="SocialWork" class="form-control" />
         </div>
-        <div class="form-group col-md-6 col-sm-12">
-            <label asp-for="Reason" class="control-label"></label>
+        <div class="form-group col-12">
+            <label asp-for="Reason" class="form-label"></label>
             <input asp-for="Reason" class="form-control" />
         </div>
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-        <button type="submit" id="btnEditarTurno" class="btn btn-primary">Guardar</button>
+        <button type="submit" id="btnEditarTurno" class="btn btn-primary">Guardar cambios</button>
     </div>
 </form>
 
 @section scripts{
-    
+
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

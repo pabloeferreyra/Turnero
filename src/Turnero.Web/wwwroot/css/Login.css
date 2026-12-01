@@ -1,5 +1,8 @@
-﻿body {
-    background: var(--turnero-login-bg, #2c698d) !important;
+﻿/* El fondo de autenticación se limita a las pantallas de Identity
+   (el layout de Identity marca el body con .auth-page) para que el
+   resto de la aplicación use el fondo neutro del tema. */
+body.auth-page {
+    background: var(--turnero-login-bg, #10243D) !important;
 }
 
 a#help {
@@ -60,4 +63,419 @@ input[type="password"] {
     margin-bottom: 20px;
     border-top-left-radius: 0;
     border-top-right-radius: 0;
+}
+/* ============================================================
+   Identity — split card (panel de marca + panel de contenido)
+   ------------------------------------------------------------
+   Usado por /Areas/Identity/Pages/_AuthLayout.cshtml. El body
+   lleva una de dos variantes:
+     • .auth-page--split     → pantalla completa, sin shell
+     • .auth-page--embedded  → tarjeta dentro del shell (cuenta)
+   ============================================================ */
+
+body.auth-page--split {
+    background: var(--app-bg, #F5F7FB) !important;
+}
+
+body.auth-page--split .app-topbar,
+body.auth-page--split .app-footer {
+    display: none;
+}
+
+body.auth-page--split .app-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: clamp(1rem, 4vw, 3rem);
+    padding-inline: 1rem;
+}
+
+.auth-login {
+    inline-size: 100%;
+    max-inline-size: 1040px;
+}
+
+.auth-login__card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--app-surface, #fff);
+    box-shadow: 0 24px 60px rgba(16, 36, 61, 0.18);
+}
+
+/* ── Panel de marca ─────────────────────────────────────── */
+.auth-login__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background:
+        radial-gradient(120% 90% at 85% 6%, rgba(29, 101, 216, 0.38), transparent 62%),
+        linear-gradient(160deg, #142D4F 0%, #10243D 55%, #0B1B2E 100%);
+    color: #FFFFFF;
+}
+
+.auth-login__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.auth-login__logo {
+    inline-size: 46px;
+    block-size: 46px;
+    flex: none;
+    padding: 6px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    object-fit: contain;
+}
+
+.auth-login__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.auth-login__brand-text strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.auth-login__brand-text span {
+    margin-block-start: 0.15rem;
+    color: #9FC0EC;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.auth-login__pitch h1 {
+    margin: 0;
+    max-inline-size: 15ch;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #B9CBE3;
+}
+
+.auth-login__pitch p {
+    margin: 0.9rem 0 0;
+    max-inline-size: 34ch;
+    color: #B9CBE3;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.auth-login__legal {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: #9FB3CC;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.auth-login__mark {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 30px;
+    block-size: 30px;
+    flex: none;
+    border-radius: 8px;
+    background: rgba(29, 101, 216, 0.9);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+/* ── Panel de formulario ────────────────────────────────── */
+.auth-login__panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 3.2vw, 3rem);
+    background: var(--app-surface, #fff);
+    color: var(--app-text, #172B43);
+}
+
+.auth-login__title {
+    margin: 0;
+    color: var(--app-text, #172B43);
+    font-size: clamp(1.6rem, 2.2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.auth-login__subtitle {
+    margin: 0.4rem 0 1.6rem;
+    color: var(--app-text-muted, #5B6B80);
+    font-size: 0.9375rem;
+}
+
+.auth-login .form-label {
+    margin-block-end: 0.4rem;
+    color: var(--app-text, #172B43);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.auth-login .form-control {
+    border: 1px solid var(--app-border-strong, #C9D5E4);
+    border-radius: 10px;
+    background: #EFF4FB;
+    background: color-mix(in srgb, var(--app-color-primary, #1D65D8) 8%, var(--app-surface, #fff));
+    padding: 0.7rem 0.9rem;
+    block-size: auto;
+    margin: 0;
+    color: var(--app-text, #172B43);
+    font-size: 1rem;
+}
+
+.auth-login .form-control::placeholder {
+    color: var(--app-text-muted, #5B6B80);
+}
+
+.auth-login .form-control:focus {
+    border-color: var(--app-focus, #1D65D8);
+    background: var(--app-surface, #fff);
+    box-shadow: 0 0 0 4px var(--app-focus-ring, rgba(29, 101, 216, 0.26));
+}
+
+.auth-login__field {
+    margin-block-end: 1rem;
+}
+
+.auth-login__error {
+    display: block;
+    margin-block-start: 0.35rem;
+    font-size: 0.8125rem;
+}
+
+.auth-login__alert {
+    font-size: 0.875rem;
+}
+
+.auth-login__alert ul {
+    margin: 0 0 0.75rem;
+    padding-inline-start: 1.1rem;
+}
+
+.auth-login__submit {
+    margin-block-start: 0.4rem;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.auth-login__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-start: 1.25rem;
+    font-size: 0.875rem;
+}
+
+.auth-login__links a,
+body.auth-page--split .auth-login__links a#help {
+    color: var(--app-primary-text, #1D65D8) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-login__links a:hover,
+body.auth-page--split .auth-login__links a#help:hover {
+    color: var(--app-color-primary-strong, #14509F) !important;
+}
+
+@media (max-width: 991.98px) {
+    .auth-login__card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-login__aside {
+        gap: 1.5rem;
+    }
+
+    .auth-login__pitch h1 {
+        max-inline-size: none;
+        font-size: 1.65rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .auth-login__pitch p {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-login__card {
+        border-radius: 18px;
+    }
+
+    .auth-login__legal {
+        font-size: 0.625rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .auth-login .form-control,
+    .auth-login__submit {
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+}
+/* ── Variante embebida (cuenta del usuario) ─────────────── */
+body.auth-page--embedded {
+    background: var(--app-bg, #F5F7FB) !important;
+}
+
+body.auth-page--embedded .app-main {
+    display: flex;
+    justify-content: center;
+    padding-block: clamp(1rem, 3vw, 2rem);
+}
+
+.auth-login--embedded {
+    margin-inline: auto;
+}
+
+.auth-login--embedded .auth-login__panel {
+    justify-content: flex-start;
+}
+
+.auth-login--embedded .auth-login__aside {
+    gap: 1.5rem;
+}
+
+/* ── Navegación de la cuenta ────────────────────────────── */
+.auth-nav {
+    margin-block-end: 1.5rem;
+}
+
+.auth-nav .auth-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-nav .nav-link {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--app-border, #E2E8F0);
+    border-radius: 999px;
+    color: var(--app-text-muted, #5B6B80);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-nav .nav-link:hover {
+    background: var(--app-surface-muted, #EEF3FA);
+    color: var(--app-text, #172B43);
+}
+
+.auth-nav .nav-link.active {
+    background: var(--app-color-primary, #1D65D8);
+    border-color: var(--app-color-primary, #1D65D8);
+    color: #FFFFFF;
+}
+
+/* ── Bloques de contenido del panel ─────────────────────── */
+.auth-login__alt {
+    margin: 1.25rem 0 0;
+    color: var(--app-text-muted, #5B6B80);
+    font-size: 0.875rem;
+}
+
+.auth-login__alt a {
+    color: var(--app-primary-text, #1D65D8);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-login__meta {
+    margin: 0.75rem 0 0;
+    color: var(--app-text-muted, #5B6B80);
+    font-size: 0.875rem;
+}
+
+.auth-login__note {
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--app-border, #E2E8F0);
+    border-radius: 12px;
+    background: var(--app-surface-muted, #EEF3FA);
+    color: var(--app-text-muted, #5B6B80);
+    font-size: 0.875rem;
+}
+
+.auth-login__note h3 {
+    margin: 0 0 0.4rem;
+    color: var(--app-text, #172B43);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.auth-login__note p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ── Controles del panel ────────────────────────────────── */
+.auth-login .btn-link {
+    color: var(--app-primary-text, #1D65D8);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-login .form-control:disabled,
+.auth-login .form-control[disabled] {
+    background: var(--app-surface-muted, #EEF3FA);
+    color: var(--app-text-muted, #5B6B80);
+    opacity: 1;
+}
+
+.auth-login .input-group > .form-control {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.auth-login .input-group-text {
+    border: 1px solid var(--app-border-strong, #C9D5E4);
+    border-inline-start: 0;
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+    background: var(--app-surface-muted, #EEF3FA);
+    font-weight: 700;
+}
+
+.auth-login .alert {
+    border-radius: 10px;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 991.98px) {
+    body.auth-page--embedded .app-main {
+        padding-block: 1rem;
+    }
+
+    .auth-login--embedded .auth-login__aside {
+        gap: 1rem;
+    }
 }
