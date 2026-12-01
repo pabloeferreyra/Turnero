@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 COPY ["src/Turnero.Domain/Turnero.Domain.csproj", "src/Turnero.Domain/"]
@@ -10,7 +10,7 @@ RUN dotnet restore "src/Turnero.Web/Turnero.Web.csproj"
 COPY . .
 RUN dotnet publish "src/Turnero.Web/Turnero.Web.csproj" -c Release -r linux-musl-x64 --self-contained true -o /app/publish
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-alpine AS final
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0-alpine AS final
 WORKDIR /app
 
 RUN apk add --no-cache \
