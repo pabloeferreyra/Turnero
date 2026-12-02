@@ -1,0 +1,16 @@
+[
+  {
+    "label": ".NET: Launch Turnero.Web",
+    "adapter": "netcoredbg",
+    "request": "launch",
+    "mode": "launch",
+    "program": "F:/Project/src/Turnero.Web/bin/Debug/net11.0/Turnero.Web.dll",
+    "cwd": "F:/Project/src/Turnero.Web",
+    "args": [],
+    "env": {
+      "ASPNETCORE_ENVIRONMENT": "Development",
+      "ASPNETCORE_URLS": "https://localhost:44334"
+    },
+    "stopAtEntry": false
+  }
+]

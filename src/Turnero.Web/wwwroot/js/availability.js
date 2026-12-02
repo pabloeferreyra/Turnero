@@ -16,26 +16,23 @@
             defaultDate: dateFrom?.value || new Date()
         });
         AppUtils.initFlatpickr(dateTo, {
-            minToday: true,
-            defaultDate: dateTo?.value || new Date()
+            minToday: true
         });
 
         const fromPicker = dateFrom?._flatpickr;
         const toPicker = dateTo?._flatpickr;
         if (!fromPicker || !toPicker) return;
 
+        toPicker.set("clickOpens", false);
+        toPicker.set("allowInput", false);
+
         const syncEndDate = () => {
             const selectedFrom = fromPicker.selectedDates[0];
             if (!selectedFrom) return;
 
-            const selectedTo = toPicker.selectedDates[0];
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const minimum = selectedFrom < today ? today : selectedFrom;
-            toPicker.set("minDate", minimum);
-            if (selectedTo && selectedTo < minimum) {
-                toPicker.setDate(minimum, true);
-            }
+            const end = new Date(selectedFrom);
+            end.setDate(end.getDate() + 7);
+            toPicker.setDate(end, false);
         };
 
         fromPicker.set("onChange", [...fromPicker.config.onChange, syncEndDate]);
@@ -59,7 +56,6 @@
             fromPicker.set("disable", []);
             fromPicker.set("minDate", today);
             fromPicker.setDate(today, true);
-            toPicker.setDate(today, true);
 
             document.querySelectorAll("[data-availability-day]").forEach(row => {
                 row.querySelector(".availability-id").value = "";
@@ -97,7 +93,6 @@
                     ]);
                 }
                 fromPicker.setDate(availability.dateFrom, true);
-                toPicker.setDate(availability.dateTo, true);
                 syncEndDate();
 
                 availability.days.forEach(day => {

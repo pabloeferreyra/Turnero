@@ -36,7 +36,7 @@
                 console.warn('No se pudo leer la preferencia de tema.', error);
             }
         </script>
-        
+
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.23.0/sweetalert2.min.css" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -146,6 +146,9 @@
                                        aria-current="@(turnsActive ? "page" : null)"
                                        asp-area="" asp-controller="Turns" asp-action="Index">Turnos</a>
                                 </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="https://turnoscqui.rinconsoftware.cloud" target="_blank" title="Enviar a la gente que solicita turnos por whatsapp">Turnos Publico</a>
+                                </li>
                                 @if (User.IsInRole(RolesConstants.Ingreso))
                                 {
                                     <li class="nav-item">
@@ -235,7 +238,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js" ></script>
         <script src="~/js/site.js" asp-append-version="true"></script>
-    
+
         @RenderSection("Scripts", required: false)
     </body>
 </html>
