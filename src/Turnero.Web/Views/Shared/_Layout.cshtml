@@ -9,13 +9,20 @@
         bodyClass = $"{bodyClass} {bodyClassExtra}";
     }
 
+    var isSignedIn = SignInManager.IsSignedIn(User);
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
     var turnsActive = string.Equals(currentController, "Turns", StringComparison.OrdinalIgnoreCase);
     var patientsActive = string.Equals(currentController, "Patients", StringComparison.OrdinalIgnoreCase);
     var dashboardActive = string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase);
-    var adminActive = string.Equals(currentController, "Administration", StringComparison.OrdinalIgnoreCase)
-        || string.Equals(currentController, "Medics", StringComparison.OrdinalIgnoreCase)
-        || string.Equals(currentController, "TimeTurn", StringComparison.OrdinalIgnoreCase);
+    var usersActive = string.Equals(currentController, "Administration", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "ListUsers", StringComparison.OrdinalIgnoreCase);
+    var rolesActive = string.Equals(currentController, "Administration", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "ListRoles", StringComparison.OrdinalIgnoreCase);
+    var medicsActive = string.Equals(currentController, "Medics", StringComparison.OrdinalIgnoreCase);
+    var schedulesActive = string.Equals(currentController, "TimeTurn", StringComparison.OrdinalIgnoreCase);
+    var healthActive = string.Equals(currentController, "Administration", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "Health", StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
 <html lang="es-ar">
@@ -113,100 +120,165 @@
 
         <a class="app-skip-link" href="#main-content">Saltar al contenido</a>
 
-        <header class="app-topbar navbar navbar-expand-lg">
-            <div class="container-fluid app-topbar__inner">
-                <span class="navbar-brand app-brand">
-                    <img title="Logo" class="app-brand__logo" width="38" height="38" src="~/favicon.ico" alt="" />
-                    <span class="app-brand__text">
-                        <span class="app-brand__name">Turnero</span>
-                    </span>
-                </span>
+        <div class="app-shell@(isSignedIn ? " app-shell--signed-in" : " app-shell--guest")">
+            @if (isSignedIn)
+            {
+                <aside class="app-sidebar offcanvas-lg offcanvas-start"
+                       tabindex="-1"
+                       id="appSidebar"
+                       aria-labelledby="appSidebarTitle">
+                    <div class="app-sidebar__inner">
+                        <div class="app-sidebar__header">
+                            <a class="app-brand app-sidebar__brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Inicio de Turnero" title="Inicio">
+                                <img class="app-brand__logo" width="38" height="38" src="~/favicon.ico" alt="" />
+                                <span class="app-brand__text">
+                                    <span class="app-brand__name" id="appSidebarTitle">Turnero</span>
+                                </span>
+                            </a>
+                            <button type="button"
+                                    class="btn app-sidebar__collapse-toggle d-none d-lg-flex"
+                                    data-sidebar-toggle
+                                    aria-controls="appSidebar"
+                                    aria-expanded="true"
+                                    aria-label="Contraer menú"
+                                    title="Contraer menú">
+                                <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+                        </div>
 
-                @if (SignInManager.IsSignedIn(User))
-                {
-                    <button class="navbar-toggler"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#navbarNavAltMarkup"
-                            aria-controls="navbarNavAltMarkup"
-                            aria-expanded="false"
-                            aria-label="Abrir menú de navegación">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="navbar-collapse collapse" id="navbarNavAltMarkup">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0" aria-label="Navegación principal">
-                            @* <li class="nav-item">
-                                    <a class="nav-link" asp-area="" asp-controller="MercadoPagoSubscriptions" asp-action="Index">Suscripciones</a>
-                                </li> *@
-                            @if ((User.IsInRole(RolesConstants.Ingreso) || User.IsInRole(RolesConstants.Medico)))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link@(turnsActive ? " active" : string.Empty)"
-                                       aria-current="@(turnsActive ? "page" : null)"
-                                       asp-area="" asp-controller="Turns" asp-action="Index">Turnos</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="https://turnoscqui.rinconsoftware.cloud" target="_blank" title="Enviar a la gente que solicita turnos por whatsapp">Turnos Publico</a>
-                                </li>
-                                @if (User.IsInRole(RolesConstants.Ingreso))
+                        <nav class="app-sidebar__navigation" aria-label="Navegación principal">
+                            <ul class="navbar-nav app-sidebar__nav">
+                                @if (User.IsInRole(RolesConstants.Ingreso) || User.IsInRole(RolesConstants.Medico))
                                 {
                                     <li class="nav-item">
-                                        <button data-open-modal data-modal-id="GlobalModal" data-url="/Turns/Availability" data-title="Disponibilidad" class="nav-link">Disponibilidad</button>
+                                        <a class="nav-link@(turnsActive ? " active" : string.Empty)"
+                                           title="Turnos"
+                                           aria-current="@(turnsActive ? "page" : null)"
+                                           asp-area="" asp-controller="Turns" asp-action="Index">
+                                            <i class="bi bi-calendar2-week" aria-hidden="true"></i><span class="app-sidebar__label">Turnos</span>
+                                        </a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="https://turnoscqui.rinconsoftware.cloud" target="_blank" rel="noopener" title="Turnos públicos">
+                                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="app-sidebar__label">Turnos Publico</span>
+                                        </a>
+                                    </li>
+                                    @if (User.IsInRole(RolesConstants.Ingreso))
+                                    {
+                                        <li class="nav-item">
+                                            <button type="button" data-open-modal data-modal-id="GlobalModal" data-url="/Turns/Availability" data-title="Disponibilidad" title="Disponibilidad" class="nav-link">
+                                                <i class="bi bi-clock" aria-hidden="true"></i><span class="app-sidebar__label">Disponibilidad</span>
+                                            </button>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole(RolesConstants.Medico))
+                                    {
+                                        <li class="nav-item">
+                                            <a class="nav-link@(patientsActive ? " active" : string.Empty)"
+                                               title="Pacientes"
+                                               aria-current="@(patientsActive ? "page" : null)"
+                                               asp-area="" asp-controller="Patients" asp-action="Index">
+                                                <i class="bi bi-person-vcard" aria-hidden="true"></i><span class="app-sidebar__label">Pacientes</span>
+                                            </a>
+                                        </li>
+                                    }
                                 }
-                                @if (User.IsInRole(RolesConstants.Medico))
+                                else if (User.IsInRole(RolesConstants.Admin))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link@(patientsActive ? " active" : string.Empty)"
-                                           aria-current="@(patientsActive ? "page" : null)"
-                                           asp-area="" asp-controller="Patients" asp-action="Index">Pacientes</a>
+                                        <a class="nav-link@(dashboardActive ? " active" : string.Empty)"
+                                           title="Dashboard"
+                                           aria-current="@(dashboardActive ? "page" : null)"
+                                           asp-area="" asp-controller="Dashboard" asp-action="Index">
+                                            <i class="bi bi-bar-chart-fill" aria-hidden="true"></i><span class="app-sidebar__label">Dashboard</span>
+                                        </a>
+                                    </li>
+                                    <li class="app-sidebar__section-label">Administración</li>
+                                    <li class="nav-item">
+                                        <a class="nav-link@(usersActive ? " active" : string.Empty)" title="Usuarios" aria-current="@(usersActive ? "page" : null)" asp-action="ListUsers" asp-controller="Administration">
+                                            <i class="bi bi-people" aria-hidden="true"></i><span class="app-sidebar__label">Usuarios</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link@(rolesActive ? " active" : string.Empty)" title="Roles" aria-current="@(rolesActive ? "page" : null)" asp-action="ListRoles" asp-controller="Administration">
+                                            <i class="bi bi-shield-lock" aria-hidden="true"></i><span class="app-sidebar__label">Roles</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link@(medicsActive ? " active" : string.Empty)" title="Médicos" aria-current="@(medicsActive ? "page" : null)" asp-action="Index" asp-controller="Medics">
+                                            <i class="bi bi-person-badge" aria-hidden="true"></i><span class="app-sidebar__label">Médicos</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link@(schedulesActive ? " active" : string.Empty)" title="Horarios" aria-current="@(schedulesActive ? "page" : null)" asp-action="Index" asp-controller="TimeTurn">
+                                            <i class="bi bi-calendar-week" aria-hidden="true"></i><span class="app-sidebar__label">Horarios</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link@(healthActive ? " active" : string.Empty)" title="Health" aria-current="@(healthActive ? "page" : null)" asp-action="Health" asp-controller="Administration">
+                                            <i class="bi bi-heart-pulse" aria-hidden="true"></i><span class="app-sidebar__label">Health</span>
+                                        </a>
                                     </li>
                                 }
-                            }
-                            else if (User.IsInRole(RolesConstants.Admin))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link@(dashboardActive ? " active" : string.Empty)"
-                                       aria-current="@(dashboardActive ? "page" : null)"
-                                       asp-area="" asp-controller="Dashboard" asp-action="Index">
-                                        <i class="bi bi-bar-chart-fill me-1" aria-hidden="true"></i>Dashboard
-                                    </a>
-                                </li>
-                                <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle@(adminActive ? " active" : string.Empty)" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Administrar</a>
-                                    <ul class="dropdown-menu">
-                                        <li><a asp-action="ListUsers" asp-controller="Administration" class="dropdown-item">Users</a></li>
-                                        <li><a asp-action="ListRoles" asp-controller="Administration" class="dropdown-item">Roles</a></li>
-                                        <li><a asp-action="Index" asp-controller="Medics" class="dropdown-item">Medicos</a></li>
-                                        <li><a asp-action="Index" asp-controller="TimeTurn" class="dropdown-item">Horarios</a></li>
-                                        <li><hr class="dropdown-divider"></li>
-                                        <li><a asp-action="Health" asp-controller="Administration" class="dropdown-item"><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>Health</a></li>
-                                    </ul>
-                                </li>
-                            }
-                        </ul>
-                        <div class="app-topbar__actions">
+                            </ul>
+                        </nav>
+
+                        <div class="app-sidebar__footer">
+                            <button id="themeToggle" type="button" class="btn btn-outline-primary theme-toggle" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+                                <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
+                                <span class="app-sidebar__label">Cambiar tema</span>
+                            </button>
                             <partial name="_LoginPartial" />
                         </div>
                     </div>
+                </aside>
+            }
+
+            <div class="app-workspace">
+                @if (!isSignedIn)
+                {
+                    <header class="app-topbar">
+                        <div class="container-fluid app-topbar__inner">
+                            <span class="app-brand">
+                                <img class="app-brand__logo" width="38" height="38" src="~/favicon.ico" alt="" />
+                                <span class="app-brand__text"><span class="app-brand__name">Turnero</span></span>
+                            </span>
+                            <span class="app-topbar__spacer"></span>
+                            <button id="themeToggle" type="button" class="btn btn-outline-primary theme-toggle" aria-label="Activar modo oscuro" title="Activar modo oscuro">
+                                <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </header>
                 }
+                <main id="main-content" role="main" class="app-main">
+                    @if (isSignedIn)
+                    {
+                        <div class="app-mobile-menu-control d-lg-none">
+                            <button id="appSidebarMobileToggle"
+                                    type="button"
+                                    class="btn app-mobile-menu-toggle"
+                                    data-bs-toggle="offcanvas"
+                                    data-bs-target="#appSidebar"
+                                    aria-controls="appSidebar"
+                                    aria-expanded="false"
+                                    aria-label="Abrir menú de navegación">
+                                <i class="bi bi-list" aria-hidden="true"></i>
+                                <span class="visually-hidden">Abrir menú</span>
+                            </button>
+                        </div>
+                    }
+                    @RenderBody()
+                </main>
 
-                <button id="themeToggle" type="button" class="btn btn-outline-primary theme-toggle" aria-label="Activar modo oscuro" title="Activar modo oscuro">
-                    <i id="themeToggleIcon" class="bi bi-moon-stars" aria-hidden="true"></i>
-                </button>
+                <footer class="app-footer">
+                    <div class="container-fluid app-footer__inner">
+                        <span><strong>Turnero</strong> — <a href="https://rinconsoftware.cloud">Rincón Software</a></span>
+                        <span>Gestión de turnos y pacientes</span>
+                    </div>
+                </footer>
             </div>
-        </header>
-        <main id="main-content" role="main" class="app-main">
-            @RenderBody()
-        </main>
-
-        <footer class="app-footer">
-            <div class="container-fluid app-footer__inner">
-                <span><strong>Turnero</strong> — <a href="https://rinconsoftware.cloud">Rincón Software</a></span>
-                <span>Gestión de turnos y pacientes</span>
-            </div>
-        </footer>
+        </div>
 
         <div class="modal fade" id="GlobalModal" tabindex="-1" aria-hidden="true" aria-labelledby="GlobalModal-title">
             <div class="modal-dialog modal-lg modal-dialog-centered">

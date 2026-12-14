@@ -7,11 +7,15 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Perfil</a>
+        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Perfil">
+            <i class="bi bi-person-circle" aria-hidden="true"></i><span class="app-sidebar__label">Perfil</span>
+        </a>
     </li>
     <li class="nav-item">
         <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button type="submit" class="nav-link btn btn-link">Salir</button>
+            <button type="submit" class="nav-link btn btn-link" title="Salir">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="app-sidebar__label">Salir</span>
+            </button>
         </form>
     </li>
 }
