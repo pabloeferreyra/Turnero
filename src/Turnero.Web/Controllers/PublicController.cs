@@ -7,12 +7,7 @@ namespace Turnero.Web.Controllers;
 [AllowAnonymous]
 [RequestSizeLimit(16_384)]
 public sealed class PublicController(
-    IPublicTurnBookingService bookingService,
-    IInsertTurnsServices insertTurns,
-    IGetTurnsServices getTurns,
-    IGetMedicsServices getMedics,
-    IGetTimeTurnsServices getTimeTurns,
-    ILogger<PublicController> logger) : Controller
+    IPublicTurnBookingService bookingService) : Controller
 {
     [HttpGet("/api/public/turns/medics")]
     [AllowAnonymous]
