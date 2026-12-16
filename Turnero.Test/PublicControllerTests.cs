@@ -17,12 +17,7 @@ public class PublicControllerTests
     private static PublicController CreateController(IPublicTurnBookingService bookingService)
     {
         return new PublicController(
-            bookingService,
-            Mock.Of<IInsertTurnsServices>(),
-            Mock.Of<IGetTurnsServices>(),
-            Mock.Of<IGetMedicsServices>(),
-            Mock.Of<IGetTimeTurnsServices>(),
-            Mock.Of<ILogger<PublicController>>());
+            Mock.Of<bookingService>());
     }
 
     [Theory]
