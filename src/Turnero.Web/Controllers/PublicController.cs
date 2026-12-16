@@ -14,20 +14,6 @@ public sealed class PublicController(
     IGetTimeTurnsServices getTimeTurns,
     ILogger<PublicController> logger) : Controller
 {
-    [HttpGet("")]
-    public async Task<IActionResult> Index()
-    {
-        var medicsTask = getMedics.GetCachedMedics();
-        var timesTask = getTimeTurns.GetCachedTimes();
-        await Task.WhenAll(medicsTask, timesTask);
-
-        return View("~/Views/TurnsPublic/Index.cshtml", new TurnPublicIndexViewModel
-        {
-            Medics = medicsTask.Result,
-            Times = timesTask.Result
-        });
-    }
-
     [HttpGet("/api/public/turns/medics")]
     [AllowAnonymous]
     [EnableCors("PublicTurnClient")]
