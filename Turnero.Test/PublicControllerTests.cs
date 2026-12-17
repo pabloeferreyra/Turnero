@@ -35,11 +35,19 @@ public class PublicControllerTests
             httpContext.Request.Headers["X-Turnstile-Token"] = turnstileToken;
         }
 
-        return new PublicController(
-            bookingService);
+        var controller = new PublicController(
+            bookingService,
+            turnstile)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = httpContext
+            }
+        };
+        return controller;
     }
 
-    private static CreatePublicTurnRequest ValidRequest() => new()
+    private static CreatePublicTurnRequest ValidRequest( ) => new()
     {
         Name = " Persona ",
         Dni = 12345678,
