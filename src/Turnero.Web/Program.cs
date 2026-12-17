@@ -222,6 +222,16 @@ builder.Services.AddSignalR()
 builder.Services.AddWindowsService();
 #endregion
 
+#region Cloudflare Turnstile
+builder.Services.Configure<TurnstileOptions>(
+    builder.Configuration.GetSection(TurnstileOptions.SectionName));
+builder.Services.AddHttpClient(TurnstileVerificationService.HttpClientName, client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(5);
+});
+builder.Services.AddScoped<ITurnstileVerificationService, TurnstileVerificationService>();
+#endregion
+
 #region Caching
 builder.Services.AddMemoryCache(options =>
 {

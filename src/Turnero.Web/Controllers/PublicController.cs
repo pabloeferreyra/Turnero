@@ -12,6 +12,7 @@ public sealed class PublicController(
     IGetTurnsServices getTurns,
     IGetMedicsServices getMedics,
     IGetTimeTurnsServices getTimeTurns,
+    ITurnstileVerificationService turnstileVerification,
     ILogger<PublicController> logger) : Controller
 {
     [HttpGet("")]
@@ -72,6 +73,20 @@ public sealed class PublicController(
             || date < DateOnly.FromDateTime(DateTime.Today))
         {
             return BadRequest(new { error = "Verifica los datos y la fecha del turno." });
+        }
+
+        var turnstileToken = HttpContext?.Request.Headers["X-Turnstile-Token"].FirstOrDefault();
+        var verification = await turnstileVerification.VerifyAsync(
+            turnstileToken,
+            HttpContext?.RequestAborted ?? CancellationToken.None);
+        if (!verification.IsAllowed)
+        {
+            return verification.IsUnavailable
+                ? StatusCode(StatusCodes.Status503ServiceUnavailable, new
+                {
+                    error = "No pudimos validar la solicitud en este momento. Intentá nuevamente en unos minutos."
+                })
+                : BadRequest(new { error = "No pudimos verificar la validación de seguridad. Volvé a intentarlo." });
         }
 
         var turn = new Turn

@@ -38,6 +38,7 @@ global using Turnero.Web;
 global using Turnero.Web.Hubs;
 global using Turnero.Web.Helpers;
 global using Turnero.Web.Models;
+global using Turnero.Web.Services;
 global using Turnero.Domain.Constants;
 global using Turnero.Domain.Entities;
 global using Turnero.Domain.Enums;
