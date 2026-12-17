@@ -1,9 +1,13 @@
-﻿@page
+@page
 @model LoginModel
+@inject IOptions<TurnstileOptions> TurnstileOptionsAccessor
 
 @{
     ViewData["Title"] = "Ingresar";
     Layout = "/Areas/Identity/Pages/_AuthLayout.cshtml";
+
+    var turnstile = TurnstileOptionsAccessor.Value;
+    var turnstileEnabled = turnstile.Enabled;
 }
 
 <h2 class="auth-login__title">Ingresar</h2>
@@ -24,7 +28,15 @@
         <span asp-validation-for="Input.Password" class="text-danger auth-login__error"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary btn-lg w-100 auth-login__submit">Ingresar</button>
+    @if (turnstileEnabled)
+    {
+        <div class="auth-login__field">
+            <div id="turnstile-widget" class="auth-login__turnstile" data-sitekey="@turnstile.SiteKey"></div>
+            <input type="hidden" asp-for="TurnstileToken" id="turnstile-token" />
+        </div>
+    }
+
+    <button id="login-submit" type="submit" class="btn btn-primary btn-lg w-100 auth-login__submit" disabled="@turnstileEnabled">Ingresar</button>
 
     <div class="auth-login__links">
         <a id="forgot-password" asp-page="./ForgotPassword">¿Olvidaste tu contraseña?</a>
@@ -34,4 +46,68 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    @if (turnstileEnabled)
+    {
+        <script>
+            (function () {
+                var form = document.getElementById('account');
+                var submitButton = document.getElementById('login-submit');
+                var hiddenToken = document.getElementById('turnstile-token');
+                var userInput = document.getElementById('Input_User');
+                var passwordInput = document.getElementById('Input_Password');
+                var widgetContainer = document.getElementById('turnstile-widget');
+                var widgetId = null;
+                var hasToken = false;
+
+                function updateSubmitState() {
+                    var fieldsComplete = userInput.value.trim().length > 0 && passwordInput.value.length > 0;
+                    submitButton.disabled = !(fieldsComplete && hasToken);
+                }
+
+                function clearToken() {
+                    hasToken = false;
+                    hiddenToken.value = '';
+                    updateSubmitState();
+                }
+
+                window.onTurnstileSuccess = function (token) {
+                    hasToken = typeof token === 'string' && token.length > 0;
+                    hiddenToken.value = hasToken ? token : '';
+                    updateSubmitState();
+                };
+
+                window.onTurnstileExpired = function () {
+                    clearToken();
+                };
+
+                window.onTurnstileError = function () {
+                    clearToken();
+                };
+
+                window.onTurnstileLoad = function () {
+                    if (!window.turnstile) {
+                        return;
+                    }
+                    widgetId = window.turnstile.render(widgetContainer, {
+                        sitekey: widgetContainer.dataset.sitekey,
+                        callback: window.onTurnstileSuccess,
+                        'expired-callback': window.onTurnstileExpired,
+                        'error-callback': window.onTurnstileError
+                    });
+                };
+
+                clearToken();
+                userInput.addEventListener('input', updateSubmitState);
+                passwordInput.addEventListener('input', updateSubmitState);
+
+                form.addEventListener('submit', function (event) {
+                    if (!hasToken || hiddenToken.value.trim().length === 0) {
+                        event.preventDefault();
+                        updateSubmitState();
+                    }
+                });
+            })();
+        </script>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
+    }
 }

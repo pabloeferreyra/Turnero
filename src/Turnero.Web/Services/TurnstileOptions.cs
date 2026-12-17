@@ -6,6 +6,8 @@ public sealed class TurnstileOptions
 
     public bool Enabled { get; set; }
 
+    public string SiteKey { get; set; } = string.Empty;
+
     public string SecretKey { get; set; } = string.Empty;
 
     public string Hostname { get; set; } = string.Empty;

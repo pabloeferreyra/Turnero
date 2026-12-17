@@ -5,16 +5,21 @@ public class LoginModel(SignInManager<IdentityUser> signInManager,
     ILogger<LoginModel> logger,
     UserManager<IdentityUser> userManager,
     RoleManager<IdentityRole> roleManager,
-    IFirebaseAuthService firebaseService) : PageModel
+    IFirebaseAuthService firebaseService,
+    ITurnstileVerificationService turnstileService) : PageModel
 {
     private readonly UserManager<IdentityUser> _userManager = userManager;
     private readonly RoleManager<IdentityRole> _roleManager = roleManager;
     private readonly SignInManager<IdentityUser> _signInManager = signInManager;
     private readonly ILogger<LoginModel> _logger = logger;
     private readonly IFirebaseAuthService _firebaseService = firebaseService;
+    private readonly ITurnstileVerificationService _turnstileService = turnstileService;
 
     [BindProperty]
     public InputModel Input { get; set; }
+
+    [BindProperty]
+    public string? TurnstileToken { get; set; }
 
     public IList<AuthenticationScheme> ExternalLogins { get; set; }
 
@@ -59,6 +64,21 @@ public class LoginModel(SignInManager<IdentityUser> signInManager,
 
         if (ModelState.IsValid)
         {
+            var turnstileResult = await _turnstileService.VerifyAsync(TurnstileToken);
+            if (!turnstileResult.IsAllowed)
+            {
+                if (turnstileResult.IsUnavailable)
+                {
+                    _logger.LogWarning("Login blocked: Turnstile verification is unavailable (outcome: {Outcome}).", turnstileResult.Outcome);
+                    ModelState.AddModelError(string.Empty, "El servicio de validación de seguridad no está disponible en este momento. Intentá nuevamente más tarde.");
+                    HttpContext.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                    return Page();
+                }
+
+                ModelState.AddModelError(string.Empty, "No pudimos verificar la validación de seguridad. Volvé a intentarlo.");
+                return Page();
+            }
+
             // This doesn't count login failures towards account lockout
             // To enable password failures to trigger account lockout, set lockoutOnFailure: true
             Input.RememberMe = true;

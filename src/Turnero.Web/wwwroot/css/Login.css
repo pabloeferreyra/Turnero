@@ -255,6 +255,10 @@ body.auth-page--split .app-main {
     margin-block-end: 1rem;
 }
 
+.auth-login__turnstile {
+    min-block-size: 65px;
+}
+
 .auth-login__error {
     display: block;
     margin-block-start: 0.35rem;
