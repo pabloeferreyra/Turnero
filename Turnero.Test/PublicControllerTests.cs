@@ -36,16 +36,7 @@ public class PublicControllerTests
         }
 
         return new PublicController(
-            bookingService,
-            Mock.Of<IInsertTurnsServices>(),
-            Mock.Of<IGetTurnsServices>(),
-            Mock.Of<IGetMedicsServices>(),
-            Mock.Of<IGetTimeTurnsServices>(),
-            turnstile,
-            Mock.Of<ILogger<PublicController>>())
-        {
-            ControllerContext = new ControllerContext { HttpContext = httpContext }
-        };
+            bookingService);
     }
 
     private static CreatePublicTurnRequest ValidRequest() => new()
