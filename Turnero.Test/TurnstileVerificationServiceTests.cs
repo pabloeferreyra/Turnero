@@ -44,7 +44,7 @@ public class TurnstileVerificationServiceTests
     {
         Enabled = true,
         SecretKey = SecretKey,
-        Hostname = Hostname
+        AllowedHostnames = [Hostname]
     };
 
     private static TurnstileVerificationService CreateService(
@@ -237,7 +237,7 @@ public class TurnstileVerificationServiceTests
         {
             Enabled = true,
             SecretKey = secretKey,
-            Hostname = hostname
+            AllowedHostnames = [hostname]
         });
 
         var result = await service.VerifyAsync("valid-token");
