@@ -11,4 +11,6 @@ public sealed class TurnstileOptions
     public string SecretKey { get; set; } = string.Empty;
 
     public string Hostname { get; set; } = string.Empty;
+
+    public List<string> AllowedHostnames { get; set; } = [];
 }

@@ -1,4 +1,3 @@
-using System.Net.Http;
 using System.Text.Json;
 
 namespace Turnero.Web.Services;
@@ -30,12 +29,17 @@ public sealed class TurnstileVerificationService(
         }
 
         var secretKey = settings.SecretKey?.Trim();
-        var expectedHostname = settings.Hostname?.Trim();
 
-        if (string.IsNullOrWhiteSpace(secretKey) || string.IsNullOrWhiteSpace(expectedHostname))
+        var allowedHostnames = settings.AllowedHostnames
+            .Where(hostname => !string.IsNullOrWhiteSpace(hostname))
+            .Select(hostname => hostname.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        if (string.IsNullOrWhiteSpace(secretKey) || allowedHostnames.Length == 0)
         {
             logger.LogError(
-                "Turnstile is enabled but SecretKey or Hostname is not configured. Verification is rejected.");
+                "Turnstile is enabled but SecretKey or allowed Hostnames are not configured. Verification is rejected.");
             return new TurnstileVerificationResult(TurnstileVerificationOutcome.Misconfigured);
         }
 
@@ -73,10 +77,9 @@ public sealed class TurnstileVerificationService(
             }
 
             if (string.IsNullOrWhiteSpace(verification.Hostname)
-                || !string.Equals(
+                || !allowedHostnames.Contains(
                     verification.Hostname.Trim(),
-                    expectedHostname,
-                    StringComparison.OrdinalIgnoreCase))
+                    StringComparer.OrdinalIgnoreCase))
             {
                 return new TurnstileVerificationResult(TurnstileVerificationOutcome.Invalid);
             }
