@@ -8,7 +8,6 @@ services:
     image: turnero-app:prod
     container_name: turnero-app
     restart: unless-stopped
-    network_mode: host
     env_file:
       - .env
     environment:
