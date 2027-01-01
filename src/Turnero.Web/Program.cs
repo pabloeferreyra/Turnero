@@ -1,4 +1,4 @@
-
+﻿
 using System.Threading.RateLimiting;
 using Turnero.Infrastructure.Data;
 
@@ -214,7 +214,11 @@ if (builder.Environment.IsDevelopment())
 #endregion
 
 #region SignalR
-builder.Services.AddSignalR()
+builder.Services.AddSignalR(options =>
+    {
+        options.KeepAliveInterval = TimeSpan.FromSeconds(15);
+        options.ClientTimeoutInterval = TimeSpan.FromSeconds(60);
+    })
     .AddJsonProtocol();
 #endregion
 
